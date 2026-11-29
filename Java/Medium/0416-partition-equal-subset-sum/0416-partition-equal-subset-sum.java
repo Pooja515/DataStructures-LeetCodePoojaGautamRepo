@@ -1,42 +1,36 @@
 class Solution {
-    
-    int[][] memo;
     public boolean canPartition(int[] nums) {
         int n = nums.length;
         int sum = 0;
 
-        for(int num : nums){
-           sum += num;
-        } 
-
-        if(sum % 2 != 0) return false;
-
-        int target = sum/2;
-
-        memo = new int[n][target+1];
-        for(int[] row : memo){
-            Arrays.fill(row,-1);
+        for (int num : nums) {
+            sum += num;
         }
 
-        return f(n-1,target ,nums);
-        
-    }
+        if (sum % 2 != 0)
+            return false;
 
-    boolean f(int i ,int target ,int[] nums){
-        if(i==0){
-            return nums[i] == target;
+        int target = sum / 2;
+
+        boolean[][] dp = new boolean[n][target + 1];
+
+        for (int i = 0; i < n; i++) {
+            dp[i][0] = true;
         }
+        if(nums[0] <= target)
+             dp[0][nums[0]] = true;
 
-        if(memo[i][target] != -1) return memo[i][target] == 1;
+        for (int i = 1; i < n; i++) {
+            for (int t = 1; t <= target; t++) {
+                boolean nottake = dp[i - 1][t];
+                boolean take = false;
+                if (nums[i] <= t) {
+                    take = dp[i - 1][t - nums[i]];
+                }
 
-        boolean nottake = f(i-1,target,nums);
-        boolean take = false;
-        if(nums[i] <= target) {
-            take = f(i-1,target-nums[i],nums);
+                dp[i][t] = take || nottake;
+            }
         }
-
-         memo[i][target]= (take || nottake) ? 1:0;
-
-         return take || nottake;
+        return dp[n - 1][target];
     }
 }
