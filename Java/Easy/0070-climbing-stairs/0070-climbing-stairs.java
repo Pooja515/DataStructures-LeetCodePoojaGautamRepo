@@ -1,13 +1,19 @@
 class Solution {
+    int[] memo;
     public int climbStairs(int n) {
-       if(n==0) return 0;
+           if(n == 1 || n==2) return n;
 
-       int prev2=1 , prev1 =1;
-       for(int i=2;i<=n;i++){
-           int cur = prev1 + prev2;
-           prev2 = prev1;
-           prev1 = cur;
-       }
-       return prev1;
+           memo = new int[n+1];
+           Arrays.fill(memo,-1);
+
+           return climb(n);
+    }
+
+    int climb(int i){
+           if(i == 1 || i==2) return i;
+
+           if(memo[i] != -1) return memo[i];
+           
+           return memo[i] =  climb(i-1) + climb(i-2);   
     }
 }
