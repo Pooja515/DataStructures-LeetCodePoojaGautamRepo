@@ -1,27 +1,27 @@
 class Solution {
-
-    public int longestPalindromeSubseq(String s) {
-        int n = s.length();
-        String s2 = new StringBuilder(s).reverse().toString();
-
-        int[] dp=new int [n+1];
-         for(int i=0;i<=n;i++){
-              int[] cur=new int [n+1];
-            for(int j=0;j<=n;j++){
-                if(i==0 || j==0){
-                    cur[j]=0;
-                }
-                else{
-                    if(s.charAt(i-1) == s2.charAt(j-1)){
-                            cur[j] = 1+dp[j-1];
-                        }
-                 else{
-                        cur[j] = Math.max(dp[j],cur[j-1]);
-                      }
-                }
-            }
-            dp=cur;
-         }
-    return dp[n];
+    int[][] memo;
+     public int longestPalindromeSubseq(String s) {
+        // code here
+       int n = s.length();
+       
+       String s2 = new StringBuilder(s).reverse().toString();
+       
+       memo = new int[n+1][n+1];
+       for(int[] rows:memo){
+           Arrays.fill(rows,-1);
+       }
+       
+       return f(n-1,n-1,s,s2);
+    }
+    
+    int f(int i , int j , String s1 , String s2){
+        if(i<0 || j<0) return 0;
+        
+        if(memo[i][j] != -1) return memo[i][j];
+        
+        if(s1.charAt(i) == s2.charAt(j)){
+            return memo[i][j] = 1 + f(i-1,j-1,s1,s2);
+        }
+        return memo[i][j] = Math.max(f(i-1,j,s1,s2) , f(i,j-1,s1,s2));
     }
 }
