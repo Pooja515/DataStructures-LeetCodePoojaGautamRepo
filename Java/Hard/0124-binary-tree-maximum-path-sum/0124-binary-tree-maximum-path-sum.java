@@ -14,25 +14,25 @@
  * }
  */
 class Solution {
-    int maxsum=Integer.MIN_VALUE;
+    int maxi = Integer.MIN_VALUE;
     public int maxPathSum(TreeNode root) {
         if(root == null) return 0;
-        maxPath(root);
 
-        return maxsum;
+        f(root);
+
+        return maxi;
     }
-
-    int  maxPath(TreeNode root){
+    int f(TreeNode root){
         if(root == null) return 0;
-        int l = maxPath(root.left);
-        int r = maxPath(root.right);
 
-        if(l<0) l=0;
-        if(r<0) r=0;
+        int l = f(root.left);
+        int r = f(root.right);
 
-        maxsum = Math.max(maxsum , root.val + l+ r);
+        if(l < 0) l=0;
+        if(r < 0) r=0;
+
+        maxi = Math.max(maxi , root.val + l+r);
 
         return root.val + Math.max(l,r);
-
     }
 }
