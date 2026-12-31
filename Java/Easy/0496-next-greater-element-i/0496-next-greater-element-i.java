@@ -1,7 +1,7 @@
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
        int[] ans = new int[nums1.length] ;
-      // Arrays.fill(ans,-1);
+    
        HashMap<Integer,Integer> map = new HashMap<>();
        Deque<Integer> st = new ArrayDeque<>();
 
