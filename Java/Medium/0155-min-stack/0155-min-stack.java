@@ -1,32 +1,32 @@
 class MinStack {
-    Deque<Integer> stack;
-    Deque<Integer> minStack;
-
+    Deque<Integer> st;
+     Deque<Integer> minst;
     public MinStack() {
-        stack = new ArrayDeque<>();
-        minStack = new ArrayDeque<>();
+      st = new ArrayDeque<>();  
+      minst = new ArrayDeque<>();  
+
     }
     
     public void push(int value) {
-        stack.push(value);
-        if(minStack.isEmpty() || value <= minStack.peek()){
-            minStack.push(value);
+        st.push(value);
+        if(minst.isEmpty() || value <= minst.peek()){
+            minst.push(value);
         }
     }
     
     public void pop() {
-        int removed = stack.pop();
-        if(removed == minStack.peek()){
-            minStack.pop();
-        }
+       int remove = st.pop(); 
+       if(remove == minst.peek()){
+        minst.pop();
+       }
     }
     
     public int top() {
-       return stack.peek();
+        return st.peek();
     }
     
     public int getMin() {
-        return minStack.peek();
+        return minst.peek();
     }
 }
 
