@@ -1,21 +1,21 @@
 class Solution {
     public int trap(int[] height) {
-        int trapped = 0;
-        int l = 0 ,r = height.length-1 ,lmax = 0 ,rmax = 0;
+        int l=0 , r= height.length-1;
+        int lmax=0 ,rmax=0 , trap=0;
+        while(l<=r){
+          lmax = Math.max(lmax,height[l]);
+          rmax = Math.max(rmax,height[r]);
 
-        while(l<r){
-            lmax = Math.max(lmax , height[l]);
-            rmax = Math.max(rmax , height[r]);
+          if(lmax <= rmax){
+              trap += lmax-height[l];
+              l++;
+          }
+          else{
+            trap += rmax-height[r];
+            r--;
+          }
 
-            if(lmax < rmax){
-                trapped += lmax-height[l];
-                l++;
-            }
-            else{
-                trapped += rmax-height[r];
-                r--;
-            }
         }
-        return trapped;
+        return trap;
     }
 }
