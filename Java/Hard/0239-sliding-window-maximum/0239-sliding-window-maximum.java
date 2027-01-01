@@ -1,31 +1,26 @@
 class Solution {
     public int[] maxSlidingWindow(int[] nums, int k) {
-        int n = nums.length;
-        int[] ans = new int[n-k+1];
-        Deque<Integer> dq = new ArrayDeque<>();
+       Deque<Integer> dq = new ArrayDeque<>();
+    
+       int[] ans = new int[nums.length-k+1];
 
-        for(int i=0;i<n;i++){
-
-            //step 1 : remove indices outside the window
-             while(!dq.isEmpty() && dq.peekFirst() <= i-k){
-                 dq.pollFirst();
-            }
-
-            //step2 :remove smaller elements from the back
-            while(!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]){
-                dq.pollLast();
-            }
-           
-           //step3 : add curr index
-            dq.offerLast(i);
-
-            //step4 : store maximum when window is complete
-            if(i >= k-1){
-                ans[i-k+1] = nums[dq.peekFirst()];
-            }
-
+       for(int i=0;i<nums.length;i++){
+        //remove expired element 
+        while(!dq.isEmpty() && dq.peekFirst() <= i-k){
+            dq.pollFirst();
+        }
+        //smaller elements remove
+        while(!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]){
+             dq.pollLast();
         }
 
-        return ans;
+        // to insert index
+        dq.offerLast(i);
+        //window is complete
+        if(i>=k-1){
+            ans[i-k+1] =nums[dq.peekFirst()];
+        }
+       } 
+       return ans;
     }
 }
