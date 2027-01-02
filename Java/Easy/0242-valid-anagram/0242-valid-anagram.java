@@ -1,7 +1,6 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
 
-       // if(s.length()==null || t.length()==null) return false;
         int n = s.length() , m = t.length();
        
         if(m<n || n<m) return false;
